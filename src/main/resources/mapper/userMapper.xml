@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- Windows -> preferences -> 검색: xml -> xml(Wild Web Developer)
+-> 오른쪽 탭 -> 1번 체크 -->
+<!-- com.green.menus.mapper.MenuMapper": interface 위치 -->
+<mapper namespace="com.green.user.mapper.UserMapper">
+	<!-- 메뉴 전체 조회 -->
+	<select id="getUserList"
+	        resultType="com.green.user.dto.UserDto">
+		SELECT     USERID, USERNAME, EMAIL, UPOINT, TO_CHAR(REGDATE, 'YYYY-MM-DD') REGDATE
+		 FROM      TUSER
+		 ORDER BY  USERID ASC			 	
+	</select>
+	
+	<insert id="insertUser">
+		INSERT INTO TUSER VALUES (
+			#{userid}, #{passwd}, #{username}, #{email}, #{upoint}, #{regdate}
+		)
+	</insert>
+	
+	<!-- 사용자 조회 -->
+	<select id="getUser">
+		SELECT     USERID, PASSWD, USERNAME, EMAIL, UPOINT, REGDATE
+		 FROM      TUSER
+		 WHERE     USERID = #{userid}	
+	</select>
+	
+	<delete id="deleteUser">
+		DELETE TUSER
+		 WHERE USERID = #{userid}
+	</delete>
+	
+	<!-- 사용자 수정 -->
+	<update id="updateUser">
+		UPDATE TUSER
+		 SET   PASSWD   = #{passwd}, 
+		 	   USERNAME = #{username},
+		 	   EMAIL    = #{email}
+		 WHERE USERID = #{userid}
+	</update>
+  
+</mapper>
